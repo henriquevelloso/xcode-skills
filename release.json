@@ -2,12 +2,14 @@
   "author": "Henrique Velloso",
   "changes": {
     "preview": {
-      "added": [
-        "foundation-models-specialist-preview"
-      ],
+      "added": [],
       "notes": [
         "Verified a new Xcode source snapshot; unchanged skills remain listed explicitly.",
-        "Withheld audit-xcode-security-settings: New or changed executable/binary requires a separate tooling change"
+        "Siri integration: 40-tool app limit, one entity lookup mechanism, correct Spotlight indexing keys, and Siri Integration Advisor naming.",
+        "App-shipped Siri skills: concise task rules, with changing app content resolved through entities instead of embedded data.",
+        "xctrace: JSON details, bounded object-graph neighborhoods, focus/function semantics and stable symbol resolution; threshold recovery now explicitly selects a fresh Node ID.",
+        "Source-label-only refresh: Foundation Models, macOS touch gestures, Swift Testing UI coverage and Siri evaluation guidance are otherwise unchanged.",
+        "Retained the previously reviewed audit-xcode-security-settings-preview content from package 27.2.1; upstream executable changes were withheld pending a separate tooling change."
       ],
       "removed": [],
       "unchanged": [
@@ -20,6 +22,7 @@
         "swiftui-whats-new-27-preview"
       ],
       "updated": [
+        "foundation-models-specialist-preview",
         "macos-touch-gestures-preview",
         "modernize-tests-preview",
         "siri-app-integration-preview",
@@ -47,13 +50,13 @@
   },
   "channels": {
     "preview": {
-      "export_sha256": "2931f394fb5f3e5e1b699e3a19a839d803e82395612c0ab3c44fca6a2ac8a054",
+      "export_sha256": "e9dc218fdc26ed82bc0ef22462d7aa51985b40690895e52628d9e6e007b16d9c",
       "plugin": "xcode-apple-skills-preview",
       "source_url": "https://developer.apple.com/news/releases/",
       "xcode": {
-        "build": "27C5035i",
+        "build": "27C47",
         "channel": "preview",
-        "label": "Xcode 27.3 beta 2 (27C5035i)",
+        "label": "Xcode 27.3 RC (27C47)",
         "version": "27.3"
       }
     },
@@ -71,5 +74,5 @@
   },
   "repository": "henriquevelloso/xcode-skills",
   "schema_version": 1,
-  "version": "27.2.1"
+  "version": "27.2.2"
 }

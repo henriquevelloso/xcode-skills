@@ -18,12 +18,12 @@ missing tools, or establish that every example compiles on your SDK.
 ## Included sources and skills
 
 <!-- GENERATED CATALOG START -->
-**Package version: `27.2.1`**
+**Package version: `27.2.2`**
 
 | Channel | Xcode source | Build | Skills |
 | --- | --- | --- | ---: |
 | stable | Xcode 27.2 | `27B52` | 9 |
-| preview | Xcode 27.3 beta 2 | `27C5035i` | 13 |
+| preview | Xcode 27.3 RC | `27C47` | 13 |
 
 | Release skill | Preview counterpart |
 | --- | --- |
