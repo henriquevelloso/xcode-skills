@@ -43,7 +43,7 @@ Read only the references for the chosen stage.
 
 # Toolchain and device scope
 
-This Preview comes from Xcode 27.3 beta 2 (27C5035i). Verify the matching public SiriEvaluations framework and use per-command `DEVELOPER_DIR`; do not switch global Xcode selection. Runs require a compatible physical device or Mac on the documented OS; simulators are unsupported. Use a UI Testing Bundle for the app. Do not enable Developer Mode, Siri, Apple Intelligence, Automation Mode, or change accounts as an automatic fix. Have the developer complete required setup and enter any passcode or Mac password themselves. Metadata and scenarios may contain real app data; keep reports local unless sharing was requested.
+This Preview comes from Xcode 27.3 RC (27C47). Verify the matching public SiriEvaluations framework and use per-command `DEVELOPER_DIR`; do not switch global Xcode selection. Runs require a compatible physical device or Mac on the documented OS; simulators are unsupported. Use a UI Testing Bundle for the app. Do not enable Developer Mode, Siri, Apple Intelligence, Automation Mode, or change accounts as an automatic fix. Have the developer complete required setup and enter any passcode or Mac password themselves. Metadata and scenarios may contain real app data; keep reports local unless sharing was requested.
 
 # Prerequisites
 

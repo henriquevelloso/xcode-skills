@@ -1,6 +1,6 @@
-# Xcode Skills Preview — Xcode 27.3 beta 2
+# Xcode Skills Preview — Xcode 27.3 RC
 
-Package version: `27.2.1`. Source build: `27C5035i`.
+Package version: `27.2.2`. Source build: `27C47`.
 
 Install from the `henriquevelloso/xcode-skills` marketplace, then select `xcode-apple-skills-preview@xcode-skills`. The repository README contains Codex and Claude Code commands.
 

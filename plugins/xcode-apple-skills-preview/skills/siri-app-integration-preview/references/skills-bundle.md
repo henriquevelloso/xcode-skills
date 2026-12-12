@@ -85,10 +85,6 @@ say which meal, ask; don't assume dinner. "Tonight" means today's dinner.
 After planning, offer to add the recipe's ingredients to the shopping list
 with the Add Recipe Ingredients to Shopping List tool. Don't add them unless
 the user agrees.
-
-## Don't
-
-- Don't plan meals the user didn't ask for.
 ```
 
 ### Frontmatter
@@ -117,7 +113,9 @@ The body is free-form markdown, passed to the model with the app's tools when th
 - Say the order of steps, and what to pass from one step to the next.
 - Say how to choose between tools that could each apply.
 - Say when to ask the person instead of guessing.
-- List what not to do. Say which other skill handles a related request in the description, not only in the body.
+- **Keep it short.** Include only what changes what the model does. Most skills fit in a few short paragraphs.
+- **Write rules, not data.** Don't name the app's content, such as specific recipes, people, or products. It changes, and Siri finds the real items through the app's entities. Use an example only when a rule is unclear without it.
+- **Don't write a list of don'ts.** State a limit only for a mistake the model would otherwise make, once, in the step it applies to.
 - Don't restate titles, descriptions, or parameter descriptions from the metadata.
 
 An empty body produces a warning, because it gives the model nothing beyond the description.
@@ -140,10 +138,6 @@ description: Book a seat on a flight for the user. Use when the user asks to boo
 2. If the user asked for a particular seat, use the Get Available Seats tool
    for the chosen flight before booking, and confirm the seat is free.
 3. Use the Book Flight tool with the chosen flight and seat.
-
-## Don't
-
-- Don't book without the user choosing a specific flight.
 ```
 
 ## Diagnostics

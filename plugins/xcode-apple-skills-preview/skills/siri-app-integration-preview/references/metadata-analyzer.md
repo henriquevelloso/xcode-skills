@@ -1,6 +1,6 @@
-# Checking Metadata with the Siri Metadata Analyzer
+# Checking Metadata with the Siri Integration Advisor
 
-`sirimetadataanalyzer` is a command-line tool in Xcode's toolchain. It reads an app's **built** App Intents metadata and reports how well Siri's model can use it: missing or unclear titles and descriptions, entities that expose too little, tools that closely match a system schema, and more. Run it whenever you add or change tool intents, generable entities, or their metadata. Don't rely on your own judgment of whether the metadata is clear enough.
+`sirimetadataanalyzer` is a command-line tool in Xcode's toolchain. It produces the findings that the Siri Integration Advisor shows in Xcode, so running it gives you the same results the developer sees in the Advisor. It reads an app's **built** App Intents metadata and reports how well Siri's model can use it: missing or unclear titles and descriptions, entities that expose too little, tools that closely match a system schema, and more. Run it whenever you add or change tool intents, generable entities, or their metadata. Don't rely on your own judgment of whether the metadata is clear enough.
 
 ## Running it
 

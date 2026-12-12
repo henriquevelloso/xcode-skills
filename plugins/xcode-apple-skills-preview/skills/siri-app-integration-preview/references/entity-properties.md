@@ -73,7 +73,7 @@ Write for someone who has never seen the app.
 | `description:` | What the property holds and how to interpret it. Siri's model reads it. |
 | `authenticationPolicy:` | The authentication the system requires before it reads the property, such as `.requiresAuthentication`. Use `nil` to apply the entity's policy. |
 | `visibility:` | `.default` or `.internal`. See below. |
-| `indexingKey:` or `customIndexingKey:` | The Spotlight attribute the property maps to, for an `IndexedEntity` (see `tool-intents.md`). |
+| `indexingKey:` or `customIndexingKey:` | The Spotlight attribute the property maps to, for an `IndexedEntity`. See "Choosing indexing keys". |
 
 ```swift
 @Property(title: "Name", description: "The store's name, such as Market Street", indexingKey: \.displayName)
@@ -84,6 +84,28 @@ var isOpen: Bool { hours.contains(.now) }
 ```
 
 For when to use `@ComputedProperty` and `@DeferredProperty`, see the app-intents-whats-new-27 skill's convenience-properties reference. A `@DeferredProperty` isn't included when the system indexes an `IndexedEntity`.
+
+## Choosing indexing keys
+
+A value under the wrong key can make Siri miss the right entity or match the wrong one.
+
+| Key | For |
+|---|---|
+| `\.displayName`, `\.title` | The entity's own name. Never another entity's name, like a post's author. |
+| `\.authorNames` | The people who created the entity. |
+| `\.alternateNames` | Other names people say for the entity, such as a first name, nickname, or handle. |
+
+```swift
+// PostEntity
+@ComputedProperty(title: "Author", description: "The full name of the person who wrote the post",
+                  indexingKey: \.authorNames)
+var authors: [String] { [authorName] }
+
+// PersonEntity
+@ComputedProperty(title: "Other Names", description: "The person's first name and handle",
+                  indexingKey: \.alternateNames)
+var otherNames: [String] { [firstName, handle] }
+```
 
 ## Hiding sensitive properties
 

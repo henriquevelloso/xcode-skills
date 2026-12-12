@@ -77,6 +77,8 @@ Make an intent a tool when a person would reasonably ask Siri to do it. That **i
 - For a new intent, confirm before anything that deletes or overwrites the person's data, for example replacing a meal that's already planned. Don't confirm additions that are easy to undo.
 - Make the description state the effect plainly, for example "Places the order and charges the saved payment method."
 
+**An app can have at most 40 tools.** More fails the build when App Intents metadata is extracted. If the app has more candidates, combine closely related actions into one tool with a mode parameter (see "Make every action of a tool clear"), and leave out the ones people are least likely to ask Siri for.
+
 **Tools are always available.** A tool can't be enabled or disabled, so the model can find and call it in any of the situations listed at the top of this reference, such as when the request names the app, whatever the app is doing. Don't make an intent a tool if it only works while the app is running, or only when the app is in a particular UI state, such as a specific screen being open. A tool should work whenever it's called, or throw a clear error that says what the person needs to do.
 
 ## Entity parameters the model finds through a query
@@ -94,7 +96,10 @@ For a parameter whose type is an app-owned (non-transient) entity, the model get
 | `IndexedEntity` | The entities can be indexed in Spotlight. This is the preferred mechanism, and the right one for large or growing sets like documents, recipes, products, or contacts. Lookups don't launch the app. | Conform the entity to `IndexedEntity`, give its searchable properties Spotlight keys such as `@Property(title: "Name", indexingKey: \.displayName)`, and index the entities with Core Spotlight. Indexing is covered in the app-intents-whats-new-27 skill's spotlight-indexing reference. |
 | `EnumerableEntityQuery` | The full set is small and bounded, like the person's lists or courses, and indexing doesn't fit. Every lookup runs the app's `allEntities()`. | Conform the query to `EnumerableEntityQuery` and return every entity from `allEntities()`. |
 
+  **Use one mechanism, not both.** Don't add `EnumerableEntityQuery` to an `IndexedEntity`, even for a small set. It can make lookups worse.
+
   **For tool intents, Siri doesn't use `suggestedEntities()`, `EntityStringQuery`'s `entities(matching:)`, or `EntityPropertyQuery`.** Siri doesn't call `suggestedEntities()` ahead of time, when it offers the app's tools to the model, so suggested entities aren't surfaced. Keep them if the app already has them, for example for Shortcuts, but don't add them to make an entity findable for a tool.
+- **Index each value under the key that describes it.** Use `\.displayName` or `\.title` only for the entity's own name, never another entity's (index a post's author as `\.authorNames`, not `\.displayName`). If a short name, nickname, or handle doesn't resolve, add it as `\.alternateNames`, then re-index. See "Choosing indexing keys" in `entity-properties.md`.
 - **The model reads each entity's `displayRepresentation`** to tell results apart, pick one, or ask the person which one they meant. Make it specific: a title that names the thing, and a subtitle that tells similar ones apart, such as `DisplayRepresentation(title: "\(name)", subtitle: "\(neighborhood)")`. Don't show an internal identifier, such as a UUID or a database ID.
 - **Expose and describe the properties Siri needs**, and hide sensitive ones with `visibility: .internal`. The model reads the properties of every entity it sees, whether as a parameter or in a result. See `entity-properties.md`.
 
