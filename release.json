@@ -4,12 +4,9 @@
     "preview": {
       "added": [],
       "notes": [
-        "Verified a new Xcode source snapshot; unchanged skills remain listed explicitly.",
-        "Siri integration: 40-tool app limit, one entity lookup mechanism, correct Spotlight indexing keys, and Siri Integration Advisor naming.",
-        "App-shipped Siri skills: concise task rules, with changing app content resolved through entities instead of embedded data.",
-        "xctrace: JSON details, bounded object-graph neighborhoods, focus/function semantics and stable symbol resolution; threshold recovery now explicitly selects a fresh Node ID.",
-        "Source-label-only refresh: Foundation Models, macOS touch gestures, Swift Testing UI coverage and Siri evaluation guidance are otherwise unchanged.",
-        "Retained the previously reviewed audit-xcode-security-settings-preview content from package 27.2.1; upstream executable changes were withheld pending a separate tooling change."
+        "No active Preview is announced in the verified Apple release catalog. Xcode 27.3 RC (27C47) is retained only as a historical snapshot superseded by final Xcode 27.3; its source export and the other 11 Preview skills are unchanged. No obsolete beta/RC download is required.",
+        "Documentation correction only: analyzer acceptance inspects JSON findings/severities and checks the selected toolchain help instead of assuming exit codes prove a clean report. The final CLI help was checked; the historical RC executable was not rerun.",
+        "The same bounded instruction corrections preserve existing intent availability, independent evaluation fixtures and cleanup on success/error. No new RC export, device run or helper execution is claimed."
       ],
       "removed": [],
       "unchanged": [
@@ -18,21 +15,34 @@
         "app-resizability-preview",
         "audit-xcode-security-settings-preview",
         "building-document-based-swiftui-applications-preview",
-        "swiftui-specialist-preview",
-        "swiftui-whats-new-27-preview"
-      ],
-      "updated": [
         "foundation-models-specialist-preview",
         "macos-touch-gestures-preview",
         "modernize-tests-preview",
-        "siri-app-integration-preview",
-        "siri-evaluations-preview",
+        "swiftui-specialist-preview",
+        "swiftui-whats-new-27-preview",
         "xctrace-preview"
+      ],
+      "updated": [
+        "siri-app-integration-preview",
+        "siri-evaluations-preview"
       ]
     },
     "stable": {
-      "added": [],
-      "notes": [],
+      "added": [
+        "foundation-models-specialist",
+        "macos-touch-gestures",
+        "siri-app-integration",
+        "siri-evaluations"
+      ],
+      "notes": [
+        "Freshly exported and verified final Xcode 27.3 (27C47); the shared package version now follows stable Xcode 27.3. Seven existing stable skills remain unchanged.",
+        "Added stable Foundation Models, macOS touch gestures, Siri app integration and Siri evaluations. Their final export matches the reviewed RC instruction content after frontmatter field order only; community scope, privacy, identifiers and permission safeguards are preserved with stable-channel names and links.",
+        "Modernize Tests now routes explicitly requested Swift Testing UI-test migrations through final 27.3 runner/CI compatibility checks; existing XCTest UI and performance cases are preserved by default.",
+        "xctrace adopts current JSON detail output, bounded object graphs, focus/function semantics and symbol-resolution guidance, including selection of a fresh Node ID after content filters change.",
+        "Corrected the Siri Integration Advisor analyzer exit-status guidance against the installed final CLI help: exit 0 means analysis completed even with findings; acceptance must inspect JSON findings and severities, not rely on exit 2.",
+        "Retained the previously reviewed audit-xcode-security-settings content and pinned helper bytes. Upstream executable changes remain withheld pending a separate tooling change; device-interaction and adopt-c-bounds-safety remain excluded.",
+        "Independent forward-testing also corrected existing-intent availability preservation, removed an unsupported serialized declaration-order guarantee, and made Siri evaluation fixture cleanup attempt both success and error/cancellation paths while preserving the primary result/error. These examples remain illustrative, not device-run evidence."
+      ],
       "removed": [],
       "unchanged": [
         "app-intents-specialist",
@@ -40,12 +50,13 @@
         "app-resizability",
         "audit-xcode-security-settings",
         "building-document-based-swiftui-applications",
-        "modernize-tests",
         "swiftui-specialist",
-        "swiftui-whats-new-27",
-        "xctrace"
+        "swiftui-whats-new-27"
       ],
-      "updated": []
+      "updated": [
+        "modernize-tests",
+        "xctrace"
+      ]
     }
   },
   "channels": {
@@ -61,18 +72,18 @@
       }
     },
     "stable": {
-      "export_sha256": "68d85eb3682376abe5c86baeca23305a87d916e961d2cc2cc5154155e7fdc3a5",
+      "export_sha256": "b41ebb8884c635bf52428952388b08cb2ac0190c7b8654ff45f67b484760ecad",
       "plugin": "xcode-apple-skills",
       "source_url": "https://developer.apple.com/news/releases/",
       "xcode": {
-        "build": "27B52",
+        "build": "27C47",
         "channel": "stable",
-        "label": "Xcode 27.2 (27B52)",
-        "version": "27.2"
+        "label": "Xcode 27.3 (27C47)",
+        "version": "27.3"
       }
     }
   },
   "repository": "henriquevelloso/xcode-skills",
   "schema_version": 1,
-  "version": "27.2.2"
+  "version": "27.3.0"
 }

@@ -3,7 +3,7 @@
 Test modernization refers to two potential actions: migrating from XCTest to Swift Testing, and updating existing Swift Testing tests to use recommended patterns.
 
 When the user requests migration, evaluate XCTest cases for incremental Swift Testing adoption. Do not migrate tests simply because another task touches their file.
-- UI tests (those that use XCUIAutomation) cannot be written with Swift Testing, and must remain XCTests.
+- Keep existing XCUIAutomation UI tests in XCTest by default. Xcode 27.3 documents Swift Testing support in UI-test bundles; an explicitly requested migration must first satisfy [the UI testing checks](ui-testing.md). Do not assume that support in earlier release toolchains.
 - XCTests that use the `measure { ... }` family of APIs for performance measurement cannot be migrated. However, other test methods within an XCTestCase that do not use XCTest performance APIs can be migrated.
 
 ## Migration Reference

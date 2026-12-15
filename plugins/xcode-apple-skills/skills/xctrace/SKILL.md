@@ -5,11 +5,11 @@ description: "Inspect Instruments .trace or .atrc recordings with xctrace, diagn
 
 # Xcode Trace Analysis
 
-Read [the command and trace overview](references/xctrace-overview.md) before using xctrace. For recorded hangs, also read [hang triage](references/xctrace-hangs-triage.md).
+Read [the command and trace overview](references/xctrace-overview.md) before using xctrace, including its JSON output, node resolution, and object-graph guidance when relevant. For recorded hangs, also read [hang triage](references/xctrace-hangs-triage.md).
 
-Use the Xcode toolchain selected for the task through per-command `DEVELOPER_DIR`; do not change global `xcode-select`. Refresh the installed command's help before assuming a subcommand or flag exists. Beta command availability does not establish release support.
+Use the Xcode toolchain selected for the task through per-command `DEVELOPER_DIR`; do not change global `xcode-select`. Refresh the installed command's help before assuming a subcommand or flag exists. Availability in a different toolchain does not establish support in the selected release.
 
-Start from the supplied trace and the question it can answer: inspect the table of contents, discover concrete tracks, then request the relevant summary, list, or call tree. Distinguish sampling evidence from complete event data, busy from blocked hangs, and missing symbols from missing activity. State when the recording cannot establish a conclusion.
+Start from the supplied trace and the question it can answer: inspect the table of contents, discover concrete tracks, then request the relevant summary, list, call tree, or small object-graph neighborhood. Start graph neighborhoods at `--depth 0` rather than printing the entire graph. Resolve call-tree symbols before changing content filters or time ranges; raw Node IDs are not stable across those changes. Distinguish sampling evidence from complete event data, busy from blocked hangs, and missing symbols from missing activity. State when the recording cannot establish a conclusion.
 
 An analysis request authorizes analysis of the supplied recording. Capture only a requested app/device and bounded interval when recording is in scope. Read-only analysis must not launch apps, record device activity, change permissions, or modify the source recording. For symbolication, import, or remodeling that writes files, use a separate output or copy unless replacement was requested. Existing user authorization governs these actions.
 

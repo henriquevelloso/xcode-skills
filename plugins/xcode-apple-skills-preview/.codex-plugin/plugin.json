@@ -22,5 +22,5 @@
   "name": "xcode-apple-skills-preview",
   "repository": "https://github.com/henriquevelloso/xcode-skills",
   "skills": "./skills/",
-  "version": "27.2.2"
+  "version": "27.3.0"
 }

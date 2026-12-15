@@ -18,11 +18,11 @@ missing tools, or establish that every example compiles on your SDK.
 ## Included sources and skills
 
 <!-- GENERATED CATALOG START -->
-**Package version: `27.2.2`**
+**Package version: `27.3.0`**
 
 | Channel | Xcode source | Build | Skills |
 | --- | --- | --- | ---: |
-| stable | Xcode 27.2 | `27B52` | 9 |
+| stable | Xcode 27.3 | `27C47` | 13 |
 | preview | Xcode 27.3 RC | `27C47` | 13 |
 
 | Release skill | Preview counterpart |
@@ -32,11 +32,11 @@ missing tools, or establish that every example compiles on your SDK.
 | `app-resizability` | `app-resizability-preview` |
 | `audit-xcode-security-settings` | `audit-xcode-security-settings-preview` |
 | `building-document-based-swiftui-applications` | `building-document-based-swiftui-applications-preview` |
-| — | `foundation-models-specialist-preview` |
-| — | `macos-touch-gestures-preview` |
+| `foundation-models-specialist` | `foundation-models-specialist-preview` |
+| `macos-touch-gestures` | `macos-touch-gestures-preview` |
 | `modernize-tests` | `modernize-tests-preview` |
-| — | `siri-app-integration-preview` |
-| — | `siri-evaluations-preview` |
+| `siri-app-integration` | `siri-app-integration-preview` |
+| `siri-evaluations` | `siri-evaluations-preview` |
 | `swiftui-specialist` | `swiftui-specialist-preview` |
 | `swiftui-whats-new-27` | `swiftui-whats-new-27-preview` |
 | `xctrace` | `xctrace-preview` |
@@ -46,6 +46,13 @@ The preview plugin's skills have `-preview` names and descriptions. You may
 install both plugins without name collisions and explicitly select a preview
 skill when you need beta/RC guidance. Source versions above describe the files
 actually exported, not the latest version merely announced by Apple.
+
+When the Preview source's Xcode version is the same as or older than the stable
+source above, that beta/RC is **historical (superseded)**, not an active preview.
+It remains available for reproducibility; use Release for current work. With no
+active preview, the updater does not request obsolete beta/RC downloads. The
+[release notes](https://github.com/henriquevelloso/xcode-skills/releases/latest)
+record which source was retained and what changed.
 
 ## Install in Codex
 
