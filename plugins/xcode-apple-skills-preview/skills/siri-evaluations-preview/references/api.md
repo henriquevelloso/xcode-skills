@@ -175,18 +175,31 @@ let evaluation = CometCalEvaluation(name: "CometCal - Create an event", dataset:
 
 ### Setting up and cleaning up around each scenario
 
-`subject(from:)` runs once for each scenario in the dataset, so code before and after the
-`SiriService.run(scenario:)` call is per-scenario setup and cleanup:
+`subject(from:)` runs once for each scenario in the dataset. Scope setup and cleanup to
+isolated evaluation fixtures, not the user's app data. The app-owned
+`resetEvaluationFixtures()` helper below is illustrative: implement it using only the
+fixtures and cleanup operations already authorized for this evaluation. Attempt cleanup
+after success, setup/run failure, or cancellation, without replacing the subject or
+primary error with a secondary cleanup error:
 
 ```swift
 func subject(from sample: SiriScenario) async throws -> SiriScenarioSubject {
-    try await resetAppState()   // setup: put the app in the state the scenarios assume
-    let subject = try await SiriService.run(scenario: sample)
-    // cleanup: undo what Siri did, so the next scenario starts clean
-    do { try await resetAppState() } catch { Issue.record(error) }
-    return subject
+    do {
+        try await resetEvaluationFixtures()
+        let subject = try await SiriService.run(scenario: sample)
+        do { try await resetEvaluationFixtures() } catch { Issue.record(error) }
+        return subject
+    } catch {
+        let primaryError = error
+        do { try await resetEvaluationFixtures() } catch { Issue.record(error) }
+        throw primaryError
+    }
 }
 ```
+
+Cleanup is awaited, not placed in an unowned task or an asynchronous `defer`. A
+cancelled task may prevent cleanup from completing; record that failure and report the
+remaining fixture state rather than claiming it was reset or clearing unrelated data.
 
 ### Adding your own evaluator
 

@@ -10,6 +10,12 @@ cada canal estão no [catálogo atualizado](README.md#included-sources-and-skill
 e na proveniência dos pacotes. O projeto não é oficial da Apple, OpenAI ou
 Anthropic. As orientações respeitam a arquitetura e as regras de cada projeto.
 
+Se a versão do Xcode Preview for igual ou anterior à do canal release, esse
+beta/RC fica apenas como **histórico (superado)**, não como preview ativo.
+Use o plugin release para o trabalho atual. Sem preview ativo, a rotina não
+pede download de betas antigos; as [notas da versão](https://github.com/henriquevelloso/xcode-skills/releases/latest)
+identificam a fonte preservada e as mudanças.
+
 ## Codex
 
 ```sh

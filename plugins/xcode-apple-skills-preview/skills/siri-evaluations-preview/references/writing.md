@@ -58,10 +58,13 @@ fill the parameters, which entities it must find, and what it must reply).
    tell the developer what must exist on the device before the run.
    A scenario that changes the app's data (accepts a request, sends, deletes, or edits something)
    leaves that change for the scenarios after it and for the next run, unless its cleanup undoes it.
-   A `.serialized` suite runs its tests in the order they're declared, so write each scenario so it
-   doesn't depend on another one's changes, or say in a comment which earlier scenario it relies on.
+   A `.serialized` suite runs one test at a time; it does not provide a declaration-order contract
+   or isolate state from unrelated tests (see [Swift Testing parallelization](https://developer.apple.com/documentation/testing/parallelization)).
+   Give every scenario independent fixtures. If steps must happen in order, express them as turns
+   of one scenario rather than dependencies between test functions.
    When a change can't be undone through the app's intents (an accepted request can't go back to
-   pending), tell the developer the suite needs a fresh install before each run (references/running.md).
+   pending), use an isolated evaluation fixture or report the limitation. If a reset or reinstall is
+   necessary, explain its exact data loss and obtain approval first (references/running.md).
    Avoid data that depends on the date, such as today's birthdays or a poll that closes in a few days:
    it goes stale, and the scenario then fails in a way that looks like a Siri problem.
 4. **Write expectations** for each turn — see "Choosing expectations" below.
@@ -99,7 +102,8 @@ struct CometCalEvaluation: Evaluation {
     let dataset: SiriScenarioLoader
 
     func subject(from sample: SiriScenario) async throws -> SiriScenarioSubject {
-        // Per-scenario setup goes here, before the run. Cleanup goes after it and must not throw.
+        // Set up isolated fixtures before the run. Await bounded cleanup on success and error;
+        // preserve the primary result/error (see the API reference cleanup example).
         try await SiriService.run(scenario: sample)
     }
 

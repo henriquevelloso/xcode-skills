@@ -22,7 +22,7 @@ xcodebuild -showBuildSettings -scheme MyApp | grep -E ' (BUILT_PRODUCTS_DIR|FULL
 | `--language <code>` | Analyze the text in one localization, such as `fr`. The default is the development language. Run it once per shipping language when the app is localized. |
 | `--config <file>` | A JSON file that disables rules, overrides severities, or suppresses findings |
 
-**Exit status:** `0` means there are no error-level findings, `2` means there are some, and `1` means the analysis couldn't run (for example, the path isn't built App Intents metadata).
+**Exit status:** check the selected Preview toolchain's `--help` before assigning meaning to exit codes. Do not assume it returns `2` for error-level findings, or treat successful process completion as a clean metadata report. For review or CI, inspect the JSON findings and their severities under the project's agreed acceptance criteria. The final Xcode 27.3 tool documents `0` for completed analysis even with findings and `1` for failure; that check does not verify the historical RC executable's contract.
 
 ## Reading the results
 
@@ -56,7 +56,7 @@ A few findings need context the message doesn't give:
 1. Build the app.
 2. Run the analyzer with `--format json`.
 3. Fix every `error`, then the `warning`s, by changing the metadata in source: titles, descriptions, parameter descriptions, and which intents are tools (see `tool-intents.md` and `generable-entities.md`). Apply suggestions when they make sense.
-4. Rebuild and run it again until it exits `0`, and the remaining findings are ones you've decided to keep.
+4. Rebuild and run it again. Confirm that analysis completed according to the selected toolchain's documented contract, then inspect the findings: resolve error-level findings and document any remaining findings accepted within the requested scope. A successful exit alone does not satisfy this check.
 5. Then write or revise skills (see `skills-bundle.md`) for whatever cross-intent guidance is still needed.
 
 ## Common pitfalls
